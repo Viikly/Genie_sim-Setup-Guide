@@ -4,19 +4,10 @@
 
 ## 重要版本说明
 
-本教程详细记录了 **Genie Sim Benchmark v2.0** 的完整安装与实践过程，基于 Isaac Sim 4.5.0。
+本教程记录的是 **Genie Sim Benchmark v2.0 + Isaac Sim 4.5.0** 的历史安装流程，不适用于官方仓库当前的默认分支。
 
-请注意，截至2026年初，官方已发布 **v3.0** 版本，主要更新如下：
-- 升级 Isaac Sim 至 **v5.1.0**
-- **正式支持 NVIDIA RTX 50 系列显卡**
-- 提供 Genie G2 机器人模型
-
-**对于新用户，尤其是使用 RTX 50 系列显卡的用户，请优先查阅官方最新文档：**
-- **v3.0 指南**：https://agibot-world.com/sim-evaluation/docs/#/v3
-- **GitHub 3.0 仓库**：https://github.com/AgibotTech/genie_sim
-- **GitHub 2.3 仓库**：https://github.com/AgibotTech/genie_sim/tree/v2.3
-
-本 v2.0 教程仍可作为环境配置、问题排查思路的参考。
+- **新安装**：从 [Genie Sim 官方仓库](https://github.com/AgibotTech/genie_sim) 开始。官方当前默认使用 Isaac Sim 6.2，安装与镜像选择见 [官方 Docker 指南](https://github.com/AgibotTech/genie_sim/blob/main/docker/README.md)。
+- **复现旧环境**：使用与你原有 v2.0 环境一致的代码快照和场景资产。官方已停止支持 Isaac Sim 4.5；不要把新版代码或镜像与本文的旧命令混用。
 
 ## 目录
 - [系统要求](#系统要求)
@@ -129,11 +120,7 @@
 ## 第三步：获取代码与场景资产
 <a id="第三步获取代码与场景资产"></a>
 
-1.  **克隆 Genie Sim 仓库**：
-    ```bash
-    git clone https://github.com/AgibotTech/genie_sim.git
-    cd genie_sim
-    ```
+1.  **进入旧版 Genie Sim 代码目录**：在本地打开与 v2.0 环境匹配的代码快照。直接克隆官方默认分支会得到新版代码，不能用于接下来的构建命令。
 
 2.  **下载场景资产 (Assets)**：
     - 访问 [GenieSimAssets on HuggingFace](https://huggingface.co/datasets/agibot-world/GenieSimAssets)。
@@ -269,4 +256,4 @@ Genie Sim 采用 **客户端-服务器架构**，需要两个终端协作。
 *   本教程所描述和引用的核心仿真框架 **[Genie Sim Benchmark](https://github.com/AgibotTech/genie_sim)**，其源代码与数据遵循其自身的开源许可证：
     *   `source/geniesim` 与 `source/data_collection` 目录下的内容基于 **Mozilla Public License 2.0 (MPL-2.0)**。
     *   `source/scene_reconstruction` 等项目包含多重许可证，具体细节请参阅其项目内的 LICENSE 文件。
-*   本教程为基于 Genie Sim v2.0 的实践记录，与官方无隶属关系。官方版本如有更新，请以其 [用户指南](https://agibot-world.com/sim-evaluation/docs/#/v2) 和 [GitHub仓库](https://github.com/AgibotTech/genie_sim/tree/v2.3) 为准。
+*   本教程为基于 Genie Sim v2.0 的实践记录，与官方无隶属关系。新版安装与支持范围以 [官方仓库](https://github.com/AgibotTech/genie_sim) 为准。
