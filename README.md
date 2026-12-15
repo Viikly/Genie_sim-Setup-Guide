@@ -137,7 +137,7 @@
 
 2.  **构建问题排查**：
 
-    **网络超时**：若 `git clone` 或 `pip install` 失败，可尝试在Dockerfile中对应命令前添加 `RUN git config --global http.postBuffer 524288000`。
+    **网络超时**：先看构建日志，确认失败的是 `git clone` 还是 `pip install`，再分别检查构建环境能否访问 Git 仓库或 Python 包索引。不要为通用超时增大 [`http.postBuffer`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-httppostBuffer)：它只影响 Git 的 HTTP POST 请求，并不能修复 Python 包索引的连接问题。
 
     **彻底重建**：若缓存导致问题，使用 `docker build --no-cache ...`。
 
