@@ -77,10 +77,11 @@
 
 2.  **将当前用户加入 `docker` 组**，避免每次使用 `sudo`：
     ```bash
-    sudo groupadd docker
+    sudo groupadd -f docker
     sudo usermod -aG docker $USER
     newgrp docker # 刷新当前会话的组权限，或注销后重新登录
     ```
+    **权限提示**：`docker` 组拥有相当于 root 的权限。仅在可信的个人开发机上按需加入；也可保持使用 `sudo docker`。（参见 [Docker 官方说明](https://docs.docker.com/engine/install/linux-postinstall/)）
 
 3.  **验证安装**：
     ```bash
@@ -92,12 +93,12 @@
 
 为了确保 Docker 容器能够直接使用宿主机的 NVIDIA GPU，需要安装 NVIDIA Container Toolkit。
 
-1.  **配置仓库并安装工具包**：
+1.  **配置仓库并安装工具包**（参考 [NVIDIA 官方安装指南](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)）：
     ```bash
     # 添加仓库密钥和源
-    curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \\
-      && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \\
-      sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \\
+    curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg \
+      && curl -s -L https://nvidia.github.io/libnvidia-container/stable/deb/nvidia-container-toolkit.list | \
+      sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
       sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
 
     sudo apt-get update
