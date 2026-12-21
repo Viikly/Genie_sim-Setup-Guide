@@ -64,16 +64,14 @@
 ## 第二步：安装与配置Docker
 <a id="第二步安装与配置docker"></a>
 
-1.  **安装Docker Container**：
-    ```bash
-    # 通过 Ubuntu apt 安装
-    sudo apt update
-    sudo apt install docker.io
-
-    # 通过 Docker 官方一键安装脚本安装
-    curl -fsSL https://get.docker.com -o get-docker.sh
-    sudo sh get-docker.sh
-    ```
+1.  **安装 Docker（两种方式选一种）**：
+    - 使用 Ubuntu 自带的软件源：
+      ```bash
+      sudo apt update
+      sudo apt install docker.io
+      ```
+    - 如果要使用 Docker 官方发行的 Docker Engine，按 [Docker 官方 Ubuntu 安装指南](https://docs.docker.com/engine/install/ubuntu/#install-using-the-apt-repository) 配置其 apt 软件源。已有 `docker.io` 时，先按官方指南检查并处理冲突包，不要在上面的命令之后再运行一键安装脚本。
+    - 如果本机已安装 Docker，先做下方的 `hello-world` 验证；正常运行就不用重装。
 
 2.  **将当前用户加入 `docker` 组**，避免每次使用 `sudo`：
     ```bash
