@@ -152,13 +152,20 @@
     *   **NVIDIA Isaac Sim 的图形化仿真窗口会自动弹出**。
 
 2.  **解决容器命名冲突错误**：
-    如果提示 `“The container name \"/genie_sim_benchmark\" is already in use”`，说明旧容器未清理。
+    如果提示容器名称 `/genie_sim_benchmark` 已被占用，先确认旧容器的状态和数据存放位置：
     ```bash
-    # 强制移除旧容器
-    docker rm -f genie_sim_benchmark
-    # 重新启动
+    docker ps -a --filter name=genie_sim_benchmark
+    docker inspect --format '{{json .Mounts}}' genie_sim_benchmark
+    ```
+    如果旧容器仍在运行且包含需要保留的工作，请先保存任务输出并正常退出仿真程序；不要直接强制删除。容器自身可写层中的文件会随容器删除而丢失，即使挂载目录中的文件还在（参见 [Docker 存储说明](https://docs.docker.com/engine/storage/)）。
+
+    **仅在确认旧容器不再需要、重要数据已备份后**，若它仍在运行先停止，再删除已停止的容器并重新启动：
+    ```bash
+    docker stop genie_sim_benchmark # 仅在容器仍运行时执行
+    docker rm genie_sim_benchmark # 仅在停止后容器仍存在时执行
     SIM_ASSETS=~/assets ./scripts/start_gui.sh
     ```
+    避免直接使用 `docker rm -f`，它会强制终止正在运行的容器（[Docker rm 官方说明](https://docs.docker.com/reference/cli/docker/container/rm/)）。
     **重要**：请保持运行此命令的终端窗口开启，它维持着容器运行。
 
 ## 第六步：运行仿真任务
