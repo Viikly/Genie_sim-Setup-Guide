@@ -217,9 +217,19 @@ Genie Sim 采用 **客户端-服务器架构**，需要两个终端协作。
 <details>
 <summary><b>Q1: 运行 `nvidia-smi` 始终失败，提示“Driver not loaded”？</b></summary>
 
-这是典型的 **安全启动 (Secure Boot) 密钥未注册** 问题。
-*   **解决方案**：重启系统，在UEFI引导阶段出现的**蓝色“Mok Management”界面**中完成注册。
-*   **如果界面不出现或键盘无效**：可尝试进入BIOS设置，**暂时禁用Secure Boot**，进入系统验证驱动正常后，再重新启用Secure Boot。
+这不一定是 Secure Boot 密钥未注册。先根据报错和当前内核状态定位原因，不要直接关闭安全启动：
+
+```bash
+mokutil --sb-state
+lsmod | grep -E '^(nvidia|nouveau)'
+sudo dmesg | grep -Ei 'NVRM|nvidia|nouveau|module verification|key was rejected'
+```
+
+*   **Secure Boot 已启用且内核日志明确提示模块签名或密钥被拒绝**：按照第一步完成待注册的 MOK，或使用与当前内核匹配的已签名驱动模块。参见 [Ubuntu Secure Boot 说明](https://documentation.ubuntu.com/security/security-features/platform-protections/secure-boot/)。
+*   **`Failed to initialize NVML: Driver/library version mismatch`**：驱动更新后可能仍加载旧内核模块；先正常重启，再验证 `nvidia-smi`。
+*   **`No devices were found` 且 `nouveau` 已加载**：按 [Ubuntu NVIDIA 驱动排错指南](https://ubuntu.com/server/docs/how-to/graphics/install-nvidia-drivers/#troubleshooting) 检查开源驱动冲突，而不是把所有错误归因于 Secure Boot。
+
+先确定故障原因，再调整对应配置；驱动版本仍须与本文所复现的旧版仿真环境兼容。
 
 </details>
 
