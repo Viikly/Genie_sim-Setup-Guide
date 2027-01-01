@@ -236,8 +236,13 @@ sudo dmesg | grep -Ei 'NVRM|nvidia|nouveau|module verification|key was rejected'
 <details>
 <summary><b>Q2: 任务运行时提示“Failed to connect to gRPC server[0]”？</b></summary>
 
-这表示 **gRPC服务器未启动**。
-*   **解决方案**：确保你已严格按照教程，在**另一个独立的终端**中成功执行了 `run_server` 命令。这是最常见的疏忽。
+这表示客户端未能连接到 gRPC 服务，但不一定是服务没有启动，也可能是服务仍在初始化、启动后退出或连接地址不匹配。按以下顺序排查：
+
+1. 在宿主机运行 `docker ps -a --filter name=genie_sim_benchmark`，确认容器存在且处于运行状态。容器已经退出时，查看 `docker logs --tail 100 genie_sim_benchmark` 了解退出前的容器日志。
+2. 查看执行 `run_server --enable_curobo True` 的独立终端，确认命令没有因异常退出，并等待服务初始化完成。通过 `./scripts/into.sh` 启动的交互进程日志应优先查看该终端；`docker logs` 不一定包含它的输出。
+3. 若容器和服务均正常但客户端仍连接失败，核对旧版 `autorun.sh` 使用的连接地址、端口与服务端实际监听配置是否一致，再运行单个基准任务验证连接。不要仅凭报错反复重建镜像或删除容器。
+
+参考：[Docker 容器状态](https://docs.docker.com/reference/cli/docker/container/ls/)、[Docker 日志](https://docs.docker.com/engine/logging/)、[gRPC 状态码](https://grpc.io/docs/guides/status-codes/)。
 
 </details>
 
